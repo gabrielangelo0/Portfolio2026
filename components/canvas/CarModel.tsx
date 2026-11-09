@@ -2,6 +2,7 @@
 
 import { forwardRef, useMemo } from "react";
 import * as THREE from "three";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 /**
  * Hatch compacto modelado a partir de fotos de referência (Toyota Yaris XS).
@@ -26,9 +27,14 @@ const TRACK = 0.5; // meia-bitola
 /** Converte X da Shape (0 = traseira) para Z do carro (frente = +Z). */
 const toZ = (x: number) => x - HALF_LENGTH;
 
-const BODY_COLOR = "#60666f";
-const BODY_DARK = "#40454e";
-const GLASS_COLOR = "#16181e";
+// Cor da pintura puxada do --accent do site (#ff7a5c): o carro fica com a
+// mesma identidade visual do resto do portfólio, em vez de um cinza anônimo.
+// Antes, lataria (#60666f) e vidro (#16181e) tinham quase o mesmo valor de
+// cinza — à distância da câmera isométrica, o carro virava uma mancha escura
+// sem silhueta. A cor viva resolve o contraste e dá presença ao carro.
+const BODY_COLOR = "#ff7a5c";
+const BODY_DARK = "#c6523a";
+const GLASS_COLOR = "#232a35";
 const TRIM_COLOR = "#1c1f25";
 const CHROME_COLOR = "#c3c8d1";
 
@@ -72,8 +78,14 @@ function shapeBody(geometry: THREE.BufferGeometry, extraWidth = 1) {
   }
 
   position.needsUpdate = true;
-  geometry.computeVertexNormals();
-  return geometry;
+
+  // O ExtrudeGeometry sai com vértices duplicados por face: sem fundir os
+  // coincidentes antes de calcular as normais, cada triângulo recebe a
+  // própria normal e até uma curva suave acende como pedra lapidada, faceta
+  // por faceta — é o que lia como "quadrado" apesar das curvas no perfil.
+  const merged = mergeVertices(geometry);
+  merged.computeVertexNormals();
+  return merged;
 }
 
 /** Recuo da frente em planta, o mesmo aplicado à lataria em shapeBody(). */
@@ -328,23 +340,23 @@ function useBodyGeometry() {
   return useMemo(() => {
     const shape = new THREE.Shape();
 
-    // traseira quase vertical, como num hatch
+    // Traseira: um arco só até o vidro, não mais três segmentos retos em
+    // zigue-zague — era essa sequência de lineTo que lia como "facetado" numa
+    // vista lateral, em vez de curvo.
     shape.moveTo(0.16, 0.13);
-    shape.lineTo(0.07, 0.26);
-    shape.lineTo(0.04, 0.5);
-    shape.lineTo(0.05, 0.72); // faixa das lanternas
-    shape.lineTo(0.1, 0.84); // base do vidro traseiro
+    shape.quadraticCurveTo(0.01, 0.33, 0.04, 0.52);
+    shape.quadraticCurveTo(0.055, 0.69, 0.1, 0.84); // base do vidro traseiro
     shape.quadraticCurveTo(0.17, 0.99, 0.34, 1.035); // vidro traseiro
-    shape.lineTo(1.26, 1.05); // teto
+    // Teto: cúpula suave em vez de reta. Um telhado plano lê como "caixa" por
+    // mais arredondado que o resto do carro esteja — o leve arco já basta.
+    shape.quadraticCurveTo(0.75, 1.085, 1.26, 1.05); // teto
     shape.quadraticCurveTo(1.52, 1.04, 1.76, 0.88); // para-brisa
     shape.lineTo(2.02, 0.79); // base do para-brisa
-    // Capô: uma curva só, levemente convexa, do para-brisa até o nariz. Antes
-    // era um trecho reto seguido de um joelho, o que criava a barriga.
+    // Capô e para-choque: duas curvas contínuas até o queixo, sem o trecho de
+    // segmentos curtos que criava o "joelho" na frente.
     shape.quadraticCurveTo(2.49, 0.745, 2.85, 0.615);
-    shape.quadraticCurveTo(2.9, 0.575, 2.9, 0.45); // dobra para a frente
-    shape.lineTo(2.89, 0.22);
-    shape.lineTo(2.88, 0.22);
-    shape.lineTo(2.76, 0.13);
+    shape.quadraticCurveTo(2.93, 0.565, 2.9, 0.45); // dobra para a frente
+    shape.quadraticCurveTo(2.89, 0.3, 2.76, 0.13); // queixo do para-choque
     shape.lineTo(2.62, 0.13);
 
     // caixa de roda dianteira (arco aberto para baixo)
@@ -365,8 +377,8 @@ function useBodyGeometry() {
       bevelEnabled: true,
       bevelThickness: BEVEL,
       bevelSize: BEVEL,
-      bevelSegments: 1,
-      curveSegments: 12,
+      bevelSegments: 3,
+      curveSegments: 28,
     });
 
     // comprimento no eixo Z, largura no X, base no chão
@@ -465,8 +477,17 @@ export function CarModel({ wheelRefs }: Props) {
 
   return (
     <group>
+      {/* verniz: metalness baixo (tinta não é metal) + camada de clearcoat por
+          cima, como pintura automotiva de verdade — é o que dá aquele brilho
+          "molhado" nos reflexos do Environment, em vez de um plástico fosco */}
       <mesh geometry={bodyGeometry} castShadow receiveShadow>
-        <meshStandardMaterial color={BODY_COLOR} metalness={0.45} roughness={0.38} />
+        <meshPhysicalMaterial
+          color={BODY_COLOR}
+          metalness={0.15}
+          roughness={0.42}
+          clearcoat={1}
+          clearcoatRoughness={0.08}
+        />
       </mesh>
 
       <mesh geometry={greenhouseGeometry} castShadow>
@@ -474,7 +495,7 @@ export function CarModel({ wheelRefs }: Props) {
       </mesh>
 
       <mesh geometry={windshieldGeometry} castShadow>
-        <meshStandardMaterial color="#191c23" metalness={0.55} roughness={0.1} />
+        <meshStandardMaterial color={GLASS_COLOR} metalness={0.55} roughness={0.1} />
       </mesh>
 
       {/* ---------- frente ----------
