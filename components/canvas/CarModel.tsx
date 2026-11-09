@@ -170,14 +170,19 @@ function useHoneycombTexture() {
   }, []);
 }
 
-/** Grade inferior: o hexágono achatado que domina o para-choque. */
+/**
+ * Grade inferior: desce até uma ponta em V no centro, como a do Yaris de
+ * referência — a versão anterior era um hexágono achatado sem esse bico, e
+ * era a diferença mais visível em relação à foto.
+ */
 function useGrilleGeometry() {
   return useMemo(() => {
     const shape = new THREE.Shape();
-    shape.moveTo(-0.3, 0.47);
-    shape.lineTo(0.3, 0.47);
-    shape.lineTo(0.45, 0.17);
-    shape.lineTo(-0.45, 0.17);
+    shape.moveTo(-0.34, 0.49);
+    shape.lineTo(0.34, 0.49);
+    shape.lineTo(0.47, 0.28);
+    shape.lineTo(0, 0.19); // ponta em V, acima do lábio inferior do para-choque
+    shape.lineTo(-0.47, 0.28);
     shape.closePath();
 
     const geometry = new THREE.ExtrudeGeometry(shape, {
@@ -196,10 +201,11 @@ function useGrilleGeometry() {
 function useGrilleFrameGeometry() {
   return useMemo(() => {
     const shape = new THREE.Shape();
-    shape.moveTo(-0.335, 0.5);
-    shape.lineTo(0.335, 0.5);
-    shape.lineTo(0.495, 0.14);
-    shape.lineTo(-0.495, 0.14);
+    shape.moveTo(-0.375, 0.52);
+    shape.lineTo(0.375, 0.52);
+    shape.lineTo(0.52, 0.25);
+    shape.lineTo(0, 0.15); // acompanha a ponta em V da grade
+    shape.lineTo(-0.52, 0.25);
     shape.closePath();
 
     const geometry = new THREE.ExtrudeGeometry(shape, { depth: 0.16, bevelEnabled: false });
