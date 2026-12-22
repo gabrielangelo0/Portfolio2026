@@ -184,6 +184,7 @@ export function Products() {
                 <a
                   key={link.url}
                   className="card__cta"
+                  data-track={`product:${product.id}:${link.kind}`}
                   href={link.url}
                   target="_blank"
                   rel="noreferrer"
@@ -195,6 +196,7 @@ export function Products() {
               {product.shots?.length ? (
                 <button
                   className="card__cta is-ghost"
+                  data-track={`shots:${product.id}`}
                   onClick={() => setOpen(product)}
                   onMouseEnter={() => preload(product.shots!.map((item) => item.src))}
                   onFocus={() => preload(product.shots!.map((item) => item.src))}

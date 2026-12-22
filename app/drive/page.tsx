@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DriveTracker } from "@/components/analytics/DriveTracker";
 import { Scene } from "@/components/Scene";
 import { profile } from "@/lib/data";
 
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function DrivePage() {
-  return <Scene />;
+  return (
+    <>
+      <Scene />
+      <DriveTracker />
+    </>
+  );
 }

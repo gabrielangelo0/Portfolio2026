@@ -310,3 +310,19 @@ areas automatically.
   generate the same world.
 - **Responsive camera**: on tall screens it pulls back and aims below the car, so the
   content panel doesn't cover the action.
+
+## Analytics dashboard
+
+Self-hosted, cookie-less metrics for `/` and `/drive`, shown at `/admin` (in Portuguese).
+
+To turn it on in production:
+
+1. In Vercel, open the project → **Storage** → add **Neon** (free plan). This creates `DATABASE_URL`.
+2. In **Settings → Environment Variables**, add `ADMIN_PASSWORD` and `ANALYTICS_SECRET`
+   (`openssl rand -hex 32` makes a good secret).
+3. Deploy. Tables are created on the first visit.
+4. Open `/admin` (any user name, your password). That browser stops being counted.
+
+Without those variables the site works exactly as before and nothing is recorded.
+Locally, copy `.env.example` to `.env.local` and point it at any Postgres. `npm test` expects
+one at `127.0.0.1:54329` with a `metrics_test` database.

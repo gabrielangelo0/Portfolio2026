@@ -240,7 +240,7 @@ export function Minimap({ onExpand }: { onExpand: () => void }) {
   }, [draw]);
 
   return (
-    <button className="minimap" onClick={onExpand} title={t(UI.openMap)}>
+    <button className="minimap" data-track="map-open" onClick={onExpand} title={t(UI.openMap)}>
       <canvas ref={canvas} style={{ width: SIZE, height: SIZE }} />
       <span className="minimap__badge">{t(UI.mapBadge)}</span>
     </button>

@@ -86,7 +86,7 @@ function Intro() {
         <p className="intro__tagline">{t(profile.tagline)}</p>
         <p className="intro__sound">{t(UI.soundOn)}</p>
 
-        <button className="intro__button" onClick={enter} autoFocus>
+        <button className="intro__button" data-track="get-in-car" onClick={enter} autoFocus>
           {t(UI.getInTheCar)}
         </button>
 
@@ -116,13 +116,13 @@ function Intro() {
         <ul className="intro__links">
           {profile.links.map((link) => (
             <li key={link.label}>
-              <a href={link.url} target="_blank" rel="noreferrer">
+              <a href={link.url} data-track={`link:${link.label}`} target="_blank" rel="noreferrer">
                 {link.label}
               </a>
             </li>
           ))}
           <li>
-            <a href={`mailto:${profile.email}`}>{t(UI.email)}</a>
+            <a href={`mailto:${profile.email}`} data-track="email">{t(UI.email)}</a>
           </li>
         </ul>
       </div>
@@ -180,13 +180,14 @@ function ProjectPanel() {
           </ul>
           {project.id === "contact" ? (
             <div className="panel__contact">
-              <a className="panel__link" href={`mailto:${profile.email}`}>
+              <a className="panel__link" data-track="email" href={`mailto:${profile.email}`}>
                 {profile.email}
               </a>
               {profile.links.map((link) => (
                 <a
                   key={link.label}
                   className="panel__link"
+                  data-track={`link:${link.label}`}
                   href={link.url}
                   target="_blank"
                   rel="noreferrer"
@@ -196,7 +197,7 @@ function ProjectPanel() {
               ))}
             </div>
           ) : project.url ? (
-            <a className="panel__link" href={project.url} target="_blank" rel="noreferrer">
+            <a className="panel__link" data-track={`panel-link:${project.id}`} href={project.url} target="_blank" rel="noreferrer">
               {t(UI.viewMore)}
             </a>
           ) : null}
@@ -221,6 +222,7 @@ function Compass() {
           <li key={p.id}>
             <button
               className={activeZone === p.id ? "is-active" : ""}
+              data-track={`compass:${p.id}`}
               onClick={() => goToZone(p.id)}
               title={`${t(UI.jumpStraightTo)} ${t(p.title)}`}
             >
@@ -232,6 +234,7 @@ function Compass() {
         <li>
           <button
             className="is-finish"
+            data-track="compass:finish"
             onClick={() => goToZone("finish")}
             title={t(UI.jumpToFinish)}
           >

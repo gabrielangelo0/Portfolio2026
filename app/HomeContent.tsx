@@ -59,8 +59,8 @@ const UI: Record<string, Localized> = {
   viewMore: { en: "View more →", pt: "Ver mais →" },
   letsTalk: { en: "Let's talk", pt: "Vamos conversar" },
   footer: {
-    en: "Built with Next.js, React Three Fiber and Rapier. No cookies — just a car.",
-    pt: "Feito com Next.js, React Three Fiber e Rapier. Sem cookies — só um carro.",
+    en: "Built with Next.js, React Three Fiber and Rapier. No cookies — just a car. Anonymous metrics only.",
+    pt: "Feito com Next.js, React Three Fiber e Rapier. Sem cookies — só um carro. Apenas métricas anônimas.",
   },
 };
 
@@ -96,13 +96,13 @@ export function HomeContent() {
 
       {/* Atalho discreto, fora de qualquer seção: quem quiser dirigir não deve
           precisar rolar a página inteira para descobrir que dá. */}
-      <Link className="drive-pill" href="/drive">
+      <Link className="drive-pill" href="/drive" data-track="drive-pill">
         <span className="drive-pill__dot" aria-hidden />
         {t(UI.drivePill)}
       </Link>
 
       <div className="reader__inner">
-        <header className="reader__hero" data-reveal>
+        <header className="reader__hero" data-reveal data-section="hero">
           <div className="avatar">
             <Image
               src="/gabriel.jpg"
@@ -131,13 +131,14 @@ export function HomeContent() {
           </p>
 
           <div className="reader__actions">
-            <a className="reader__button" href={`mailto:${profile.email}`}>
+            <a className="reader__button" href={`mailto:${profile.email}`} data-track="email">
               {t(UI.emailMe)}
             </a>
             {profile.links.map((link) => (
               <a
                 key={link.label}
                 className="reader__button is-ghost"
+                data-track={`link:${link.label}`}
                 href={link.url}
                 target="_blank"
                 rel="noreferrer"
@@ -165,7 +166,7 @@ export function HomeContent() {
           <span />
         </a>
 
-        <section id="about" className="reader__section">
+        <section id="about" className="reader__section" data-section="about">
           <h2 className="reader__heading" data-reveal>
             {t(UI.whoAmI)}
           </h2>
@@ -181,7 +182,7 @@ export function HomeContent() {
           ) : null}
         </section>
 
-        <section className="reader__section">
+        <section className="reader__section" data-section="products">
           <h2 className="reader__heading" data-reveal>
             {t(UI.thingsBuilt)}
           </h2>
@@ -190,7 +191,7 @@ export function HomeContent() {
 
         {/* A faixa acima é decorativa e fica escondida de leitor de tela; a lista
             de verdade, agrupada, vive aqui. */}
-        <section className="reader__section">
+        <section className="reader__section" data-section="stack">
           <h2 className="reader__heading" data-reveal>
             {t(UI.toolsWork)}
           </h2>
@@ -210,7 +211,7 @@ export function HomeContent() {
           </div>
         </section>
 
-        <section className="reader__section">
+        <section className="reader__section" data-section="career">
           <h2 className="reader__heading" data-reveal>
             {t(UI.roadSoFar)}
           </h2>
@@ -236,7 +237,7 @@ export function HomeContent() {
           </div>
         </section>
 
-        <section className="reader__section">
+        <section className="reader__section" data-section="focus">
           <h2 className="reader__heading" data-reveal>
             {t(UI.whatIDo)}
           </h2>
@@ -260,7 +261,7 @@ export function HomeContent() {
                   ))}
                 </ul>
                 {project.url ? (
-                  <a className="card__link" href={project.url} target="_blank" rel="noreferrer">
+                  <a className="card__link" data-track={`project:${project.id}`} href={project.url} target="_blank" rel="noreferrer">
                     {t(UI.viewMore)}
                   </a>
                 ) : null}
@@ -270,20 +271,21 @@ export function HomeContent() {
         </section>
 
         {contact ? (
-          <section className="reader__section">
+          <section className="reader__section" data-section="contact">
             <h2 className="reader__heading" data-reveal>
               {t(UI.letsTalk)}
             </h2>
             <div className="glass reader__panel is-centered" data-reveal>
               <p className="reader__lead">{t(contact.description)}</p>
               <div className="reader__actions is-centered">
-                <a className="reader__button" href={`mailto:${profile.email}`}>
+                <a className="reader__button" href={`mailto:${profile.email}`} data-track="email">
                   {profile.email}
                 </a>
                 {profile.links.map((link) => (
                   <a
                     key={link.label}
                     className="reader__button is-ghost"
+                    data-track={`link:${link.label}`}
                     href={link.url}
                     target="_blank"
                     rel="noreferrer"

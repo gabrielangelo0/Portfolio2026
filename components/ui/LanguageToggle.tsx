@@ -12,6 +12,7 @@ export function LanguageToggle() {
         type="button"
         className={lang === "pt" ? "is-active" : ""}
         aria-pressed={lang === "pt"}
+        data-track="lang:pt"
         onClick={() => setLang("pt")}
       >
         PT
@@ -20,6 +21,7 @@ export function LanguageToggle() {
         type="button"
         className={lang === "en" ? "is-active" : ""}
         aria-pressed={lang === "en"}
+        data-track="lang:en"
         onClick={() => setLang("en")}
       >
         EN

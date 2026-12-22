@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { profile } from "@/lib/data";
+import { PageTracker } from "@/components/analytics/PageTracker";
 import { LanguageProvider } from "@/components/ui/LanguageProvider";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import "./globals.css";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LanguageProvider>
           <LanguageToggle />
           {children}
+          <PageTracker />
         </LanguageProvider>
       </body>
     </html>
