@@ -41,6 +41,29 @@ test("dono marcado não envia", async () => {
   assert.equal(sent.length, 0);
 });
 
+test("dono que pede para ser contado volta a enviar, mas robô de teste continua fora", async () => {
+  const { track, flush, countsOwner, setCountOwner } = await load();
+  localStorage.setItem("portfolio:owner", "1");
+  assert.equal(countsOwner(), false);
+  setCountOwner(true);
+  assert.equal(countsOwner(), true);
+  track("pageview");
+  flush();
+  await tick();
+  assert.equal(sent.length, 1);
+  (navigator as { webdriver: boolean }).webdriver = true;
+  track("pageview");
+  flush();
+  await tick();
+  assert.equal(sent.length, 1);
+  (navigator as { webdriver: boolean }).webdriver = false;
+  setCountOwner(false);
+  track("pageview");
+  flush();
+  await tick();
+  assert.equal(sent.length, 1);
+});
+
 test("storage bloqueado não lança erro", async () => {
   const { track, flush } = await load();
   const broken = { getItem() { throw new Error("bloqueado"); }, setItem() { throw new Error("bloqueado"); } };

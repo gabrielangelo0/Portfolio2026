@@ -16,10 +16,26 @@ function read(storage: () => Storage, key: string): string | null {
   }
 }
 
+const OWNER = "portfolio:owner";
+const COUNT_ME = "portfolio:count-me";
+
+/** O dono pediu para as visitas deste navegador entrarem nos números. */
+export function countsOwner(): boolean {
+  return read(() => localStorage, COUNT_ME) === "1";
+}
+
+export function setCountOwner(on: boolean): void {
+  try {
+    localStorage.setItem(COUNT_ME, on ? "1" : "");
+  } catch {
+    // sem storage não há marca de dono, então já está contando
+  }
+}
+
 export function isExcluded(): boolean {
   if (typeof window === "undefined") return true;
   return (
-    !!read(() => localStorage, "portfolio:owner") ||
+    (!!read(() => localStorage, OWNER) && !countsOwner()) ||
     new URLSearchParams(location.search).has("__heatmap") ||
     location.pathname.startsWith("/admin") ||
     navigator.webdriver === true

@@ -10,7 +10,7 @@
 .adm__filters { gap: 18px; }
 .adm__chip, .adm__tab { padding: 6px 12px; border: 1px solid var(--border); border-radius: 980px; background: transparent; color: var(--ink-soft); font: inherit; font-size: 0.82rem; text-decoration: none; cursor: pointer; }
 .adm__tab { border-color: transparent; font-size: 0.95rem; }
-.adm__chip[aria-current], .adm__tab[aria-current] { background: var(--glass-strong); border-color: var(--border); color: var(--ink); }
+.adm__chip[aria-current], .adm__chip[aria-pressed="true"], .adm__tab[aria-current] { background: var(--glass-strong); border-color: var(--border); color: var(--ink); }
 .adm__chip:hover, .adm__tab:hover { color: var(--ink); background: var(--glass); }
 .adm__card { padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--glass); min-width: 0; }
 .adm__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }

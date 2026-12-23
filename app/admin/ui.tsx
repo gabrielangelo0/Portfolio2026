@@ -2,6 +2,7 @@
 import { liveToken } from "@/lib/analytics/live";
 import type { Filters } from "@/lib/analytics/queries";
 import { RankChart, TrendChart } from "./Charts";
+import { CountMe } from "./CountMe";
 import { Live } from "./Live";
 
 export type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -46,6 +47,7 @@ export function Nav({ current, filters, show = ["days", "path", "device"] }: { c
         {group("path", [[undefined, "Todas"], ["/", "Página"], ["/drive", "3D"]])}
         {group("device", [[undefined, "Todos"], ["desktop", "Computador"], ["mobile", "Celular"], ["tablet", "Tablet"]])}
         {show.length > 0 && <a className="adm__chip" href={"/admin/export" + query(filters)}>Exportar CSV</a>}
+        <CountMe />
         {process.env.ANALYTICS_SECRET && <Live token={liveToken(process.env.ANALYTICS_SECRET)} />}
       </div>
     </header>

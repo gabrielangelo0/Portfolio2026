@@ -12,12 +12,14 @@ const tooltip = {
   labelStyle: { color: "#f5f5f7" },
   itemStyle: { color: "#f5f5f7" },
 };
-const short = (text: string) => (text.length > 19 ? `${text.slice(0, 18).trimEnd()}…` : text);
+/** O Recharts quebra linha nos espaços; espaço inseparável mantém o rótulo inteiro. */
+const oneLine = (text: string) => text.replace(/ /g, "\u00a0");
+const short = (text: string) => oneLine(text.length > 19 ? `${text.slice(0, 18).trimEnd()}…` : text);
 
 export function RankChart({ rows }: { rows: { label: string; count: number; text: string }[] }) {
   return (
     <ResponsiveContainer width="100%" height={rows.length * 30 + 8}>
-      <BarChart data={rows} layout="vertical" margin={{ top: 0, right: 72, bottom: 0, left: 0 }}>
+      <BarChart data={rows.map((r) => ({ ...r, text: oneLine(r.text) }))} layout="vertical" margin={{ top: 0, right: 72, bottom: 0, left: 0 }}>
         <XAxis type="number" hide domain={[0, "dataMax"]} />
         <YAxis type="category" dataKey="label" width={150} tick={tick} tickFormatter={short} axisLine={false} tickLine={false} interval={0} />
         <Tooltip {...tooltip} cursor={{ fill: "rgba(255,255,255,0.05)" }} formatter={(_value, _name, item) => [item.payload.text, ""]} separator="" />
