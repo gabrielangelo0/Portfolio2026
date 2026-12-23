@@ -35,7 +35,8 @@ export function Nav({ current, filters, show = ["days", "path", "device"] }: { c
     );
   return (
     <header className="adm__header">
-      <nav className="adm__group">
+      <h1 className="adm__title">Painel de métricas</h1>
+      <nav className="adm__tabs">
         {PAGES.map(([href, text]) => (
           <a key={href} className="adm__tab" aria-current={href === current ? "page" : undefined} href={href + query(filters)}>
             {text}

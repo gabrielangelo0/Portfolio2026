@@ -6,7 +6,15 @@ export const metadata: Metadata = { title: "Painel de métricas", robots: { inde
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="adm">
+    // `reader` e `aurora` são o fundo do portfólio (app/globals.css)
+    <div className="reader adm">
+      <div className="aurora" aria-hidden>
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
       <OwnerFlag />
       <div className="adm__inner">
         {!process.env.ANALYTICS_SECRET && (

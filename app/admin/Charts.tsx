@@ -3,12 +3,13 @@
 /** Gráficos do painel (Recharts). Recebem os textos já formatados pelo servidor. */
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, LabelList, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+// coral do portfólio, um tom abaixo de --accent para passar no contraste de gráfico
+const CORAL = "#e8603f";
 const BLUE = "#3987e5";
-const ORANGE = "#d95926";
 const tick = { fill: "rgba(245,245,247,0.55)", fontSize: 12 };
 const grid = "rgba(255,255,255,0.08)";
 const tooltip = {
-  contentStyle: { background: "#171628", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10, fontSize: 12 },
+  contentStyle: { background: "rgba(18,18,24,0.92)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 14, fontSize: 12 },
   labelStyle: { color: "#f5f5f7" },
   itemStyle: { color: "#f5f5f7" },
 };
@@ -23,7 +24,7 @@ export function RankChart({ rows }: { rows: { label: string; count: number; text
         <XAxis type="number" hide domain={[0, "dataMax"]} />
         <YAxis type="category" dataKey="label" width={150} tick={tick} tickFormatter={short} axisLine={false} tickLine={false} interval={0} />
         <Tooltip {...tooltip} cursor={{ fill: "rgba(255,255,255,0.05)" }} formatter={(_value, _name, item) => [item.payload.text, ""]} separator="" />
-        <Bar dataKey="count" fill={BLUE} radius={[0, 4, 4, 0]} barSize={14} minPointSize={3} isAnimationActive={false}>
+        <Bar dataKey="count" fill={CORAL} radius={[0, 4, 4, 0]} barSize={14} minPointSize={3} isAnimationActive={false}>
           <LabelList dataKey="text" position="right" fill="#f5f5f7" fontSize={12} />
         </Bar>
       </BarChart>
@@ -36,8 +37,8 @@ export function TrendChart({ data }: { data: { day: string; visits: number; visi
   const single = data.length === 1;
   const Chart = single ? BarChart : AreaChart;
   const series = [
-    ["visits", "Visitas", BLUE, undefined],
-    ["visitors", "Visitantes", ORANGE, "5 4"],
+    ["visits", "Visitas", CORAL, undefined],
+    ["visitors", "Visitantes", BLUE, "5 4"],
   ] as const;
   return (
     <ResponsiveContainer width="100%" height={240}>
