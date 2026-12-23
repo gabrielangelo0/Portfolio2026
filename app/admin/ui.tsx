@@ -1,5 +1,6 @@
-/** Peças do painel. Uma série só em cada gráfico, por isso uma cor só. */
+/** Peças do painel. */
 import type { Filters } from "@/lib/analytics/queries";
+import { RankChart, TrendChart } from "./Charts";
 
 export type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -84,47 +85,24 @@ export function StatTile({ label, value, now, before, lowerIsBetter }: { label: 
 }
 
 export function BarList({ title, rows, format = number, empty = "Sem dados no período." }: { title: string; rows: { label: string; count: number }[]; format?: (n: number) => string; empty?: string }) {
-  const max = Math.max(1, ...rows.map((r) => r.count));
   return (
     <section className="adm__card">
       <h2>{title}</h2>
       {rows.length === 0 ? (
         <p className="adm__muted">{empty}</p>
       ) : (
-        <ul className="adm__bars">
-          {rows.map((row) => (
-            <li key={row.label} title={`${row.label || "(não informado)"}: ${format(row.count)}`}>
-              <div className="adm__bar-head">
-                <span>{row.label || "(não informado)"}</span>
-                <span>{format(row.count)}</span>
-              </div>
-              <div className="adm__bar" style={{ width: `${(row.count / max) * 100}%` }} />
-            </li>
-          ))}
-        </ul>
+        <RankChart rows={rows.map((r) => ({ label: r.label || "(não informado)", count: r.count, text: format(r.count) }))} />
       )}
     </section>
   );
 }
 
 export function DailyChart({ daily }: { daily: { day: string; visits: number; visitors: number }[] }) {
-  const max = Math.max(1, ...daily.map((d) => d.visits));
   const label = (day: string) => day.slice(8) + "/" + day.slice(5, 7);
   return (
     <section className="adm__card">
-      <h2>Visitas por dia</h2>
-      <p className="adm__muted">máximo: {number(max)}</p>
-      <div className="adm__columns">
-        {daily.map((d) => (
-          <div key={d.day} className="adm__column" title={`${label(d.day)}: ${d.visits} visitas, ${d.visitors} visitantes`}>
-            <div style={{ height: `${(d.visits / max) * 100}%` }} />
-          </div>
-        ))}
-      </div>
-      <div className="adm__axis">
-        <span>{label(daily[0].day)}</span>
-        <span>{label(daily[daily.length - 1].day)}</span>
-      </div>
+      <h2>Visitas e visitantes por dia</h2>
+      <TrendChart data={daily.map((d) => ({ ...d, day: label(d.day) }))} />
       <details>
         <summary className="adm__muted">Ver em tabela</summary>
         <table>
